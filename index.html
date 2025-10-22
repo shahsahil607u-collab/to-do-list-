@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Premium To‑Do List</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <main class="app" aria-live="polite">
+      <section class="card">
+        <header class="card__header">
+          <h1 class="title">What's next?</h1>
+          <p class="subtitle">A premium, animated to‑do list — persistent, accessible, and delightful.</p>
+        </header>
+
+        <form id="task-form" class="input-row" aria-label="Add new task">
+          <div class="input-wrap">
+            <input id="task-input" class="input" type="text" autocomplete="off" placeholder="Add a new task..." aria-label="Task description" required minlength="1" />
+            <div class="sheen" aria-hidden="true"></div>
+          </div>
+          <button type="submit" class="btn add" aria-label="Add task">+
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+
+        <div class="controls">
+          <div class="filters" role="tablist" aria-label="Filter tasks">
+            <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter" data-filter="active" role="tab" aria-selected="false">Active</button>
+            <button class="filter" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+          </div>
+          <button id="clear-completed" class="btn ghost">Clear completed</button>
+        </div>
+
+  <ul id="tasks" class="tasks" aria-label="To-do list"></ul>
+
+        <footer class="card__footer">
+          <span id="count" class="count">0 items left</span>
+          <small class="hint">Tip: Press Enter to add. Click item to toggle complete. Drag to reorder (soon).</small>
+        </footer>
+      </section>
+
+      <div class="bg-orbit" aria-hidden="true"></div>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220cc;
+  --glass: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  --accent:#6ee7b7;
+  --accent-2:#60a5fa;
+  --muted:rgba(255,255,255,0.6);
+  --glass-border: rgba(255,255,255,0.06);
+  font-synthesis: none;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.08), transparent),
+              radial-gradient(900px 400px at 90% 90%, rgba(110,231,183,0.06), transparent),
+              var(--bg);
+  color: #e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:48px 24px;
+}
+.app{width:100%;max-width:760px;position:relative}
+.card{
+  background: var(--card);
+  border-radius:18px;
+  padding:28px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  border:1px solid var(--glass-border);
+  transform-style:preserve-3d;
+  perspective:1200px;
+}
+.card.tilt{transition:transform .12s ease-out}
+.card__header{margin-bottom:12px}
+.title{font-size:28px;margin:0 0 6px 0;letter-spacing:-0.5px}
+.subtitle{margin:0;font-size:13px;color:var(--muted)}
+
+.input-row{display:flex;gap:12px;margin:16px 0}
+.input-wrap{position:relative;flex:1}
+.input{flex:1;padding:14px 16px;border-radius:12px;border:none;background:transparent;color:inherit;outline:none;font-size:15px;border:1px solid transparent;backdrop-filter: blur(8px) saturate(120%);box-shadow: 0 10px 30px rgba(2,6,23,0.45), inset 0 1px 0 rgba(255,255,255,0.02)}
+.sheen{position:absolute;inset:0;border-radius:12px;pointer-events:none;background:linear-gradient(120deg, rgba(255,255,255,0.06), rgba(255,255,255,0));transform:skewX(-20deg) translateX(-120%);transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+.input-wrap:focus-within .sheen{transform:skewX(-20deg) translateX(40%)}
+.input::placeholder{color:rgba(230,238,248,0.5)}
+.btn{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:10px 14px;border-radius:12px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:translateY(1px)}
+.btn.add{font-weight:700;font-size:20px;min-width:48px;min-height:48px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#02203d;border:none;box-shadow:0 12px 36px rgba(96,165,250,0.12), 0 6px 12px rgba(2,6,23,0.45);transform:translateZ(24px)}
+.btn.add svg{opacity:.9;margin-left:6px}
+.btn.ghost{background:transparent;border:1px dashed rgba(255,255,255,0.04);color:var(--muted);padding:8px 12px}
+
+.controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.filters{display:flex;gap:8px;position:relative}
+.filter{background:transparent;border:1px solid transparent;padding:8px 12px;border-radius:999px;color:var(--muted);cursor:pointer;position:relative;overflow:visible}
+.filter::after{content:'';position:absolute;left:8px;right:8px;bottom:-8px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:6px;opacity:0;transform:translateY(6px);transition:all .28s cubic-bezier(.2,.9,.2,1)}
+.filter.active::after{opacity:1;transform:none}
+
+.tasks{list-style:none;padding:6px 6px 2px;margin:0;display:flex;flex-direction:column;gap:10px}
+.task{
+  display:flex;align-items:center;gap:12px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.008));border-radius:12px;border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(8px) saturate(120%);transform-origin:center;transition:transform .28s cubic-bezier(.16,.9,.33,1),opacity .22s ease,box-shadow .2s ease;will-change:transform,opacity
+}
+.tasks .task{opacity:0;transform:translateY(6px) scale(.995)}
+.tasks .task.enter{animation:staggerIn .42s cubic-bezier(.16,.9,.33,1) forwards}
+@keyframes staggerIn{0%{opacity:0;transform:translateY(8px) scale(.995)}60%{opacity:1;transform:translateY(-4px) scale(1.002)}100%{opacity:1;transform:none}}
+.task.enter{animation:addIn .36s ease both}
+@keyframes addIn{from{transform:translateY(-8px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.task .check{
+  width:22px;height:22px;border-radius:7px;border:1px solid rgba(255,255,255,0.06);display:inline-grid;place-items:center;cursor:pointer;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));transition:all .24s cubic-bezier(.2,.9,.2,1);position:relative;overflow:visible
+}
+.task .check svg{width:14px;height:14px;transform:scale(0);transition:transform .28s cubic-bezier(.2,.9,.2,1) }
+.task .check.completed{background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 10px 26px rgba(96,165,250,0.14);color:#02203d}
+.task .check.completed svg{transform:scale(1)}
+.task .text{flex:1;font-size:15px}
+.task.completed .text{text-decoration:line-through;opacity:0.6;color:rgba(255,255,255,0.7)}
+.task .actions{display:flex;gap:8px}
+.task .del{background:transparent;border:none;color:rgba(255,255,255,0.55);cursor:pointer;padding:6px;border-radius:8px}
+.task .del:hover{color:#ffb4b4}
+.task.leave{animation:removeOut .28s forwards}
+@keyframes removeOut{to{transform:translateX(12px) scale(.96);opacity:0;height:0;margin:0;padding:0}}
+
+.card__footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:13px}
+.hint{display:block;opacity:0.6}
+
+.bg-orbit{position:absolute;inset: -120px -120px auto auto;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(96,165,250,0.08), transparent 20%), radial-gradient(circle at 70% 70%, rgba(110,231,183,0.06), transparent 35%);filter:blur(48px);transform:translateZ(-100px) rotate3d(1,1,0,18deg);pointer-events:none;opacity:0.9}
+
+/* responsive */
+@media (max-width:520px){
+  .card{padding:18px;border-radius:14px}
+  .title{font-size:20px}
+  .btn.add{min-width:44px;min-height:44px}
+}
